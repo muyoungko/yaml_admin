@@ -81,7 +81,12 @@ async function registerRoutes(app, options = {}) {
   app.get(api_prefix + '/local-secure-download', auth.isAuthenticated, async (req, res) => {
     const {key} = req.query;
     const a = `${yml.upload.local.path_private}/${key}`
-    const file = await fs.readFile(a)
+    let file;
+    try {
+      file = await fs.readFile(a)
+    } catch (e) {
+      return res.status(404).send('Not Found');
+    }
     res.setHeader('Content-Disposition', `attachment; filename=${key}`);
     res.setHeader('Content-Type', 'application/octet-stream');
     res.send(file);
