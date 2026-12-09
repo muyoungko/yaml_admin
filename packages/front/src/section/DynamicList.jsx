@@ -324,6 +324,7 @@ export const DynamicList = ({ custom, ...props }) => {
         <DynamicLayout entity={yml.entity[resource]} custom={custom}>
             <List {...props} filters={<DynamicFilter custom={custom} />} mutationMode='optimistic'
                 exporter={false}
+                empty={crud.create ? undefined : false}
                 sort={sort}
                 perPage={yml?.front?.appearance?.pagination?.rowsPerPage || 50}
                 pagination={<Pagination rowsPerPageOptions={yml?.front?.appearance?.pagination?.rowsPerPageOptions || [5, 10, 30, 50, 100]} />}
