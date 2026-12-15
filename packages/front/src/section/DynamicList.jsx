@@ -300,7 +300,7 @@ export const DynamicList = ({ custom, ...props }) => {
 
         return false
 
-    }, [fields])
+    }, [fields, authority])
     
     const sort = useMemo(() => {
         const key_field = fields.find(f=>f.key)
